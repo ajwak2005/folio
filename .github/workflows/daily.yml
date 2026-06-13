@@ -1,0 +1,47 @@
+name: Pulse - Daily Summary Bot
+
+on:
+  schedule:
+    # Runs every day at 8:00 AM IST
+    # (2:30 AM UTC)
+    - cron: "30 2 * * *"
+
+  # Allows manual run from GitHub Actions
+  workflow_dispatch:
+
+
+jobs:
+  run-pulse:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Get code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+
+      # Step 3: Install requirements
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+
+      # Step 4: Run bot
+      - name: Run Pulse bot
+        run: python bot.py
+
+
+      # Step 5: Upload summary file
+      - name: Upload summary as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-summary
+          path: daily_summary.txt
